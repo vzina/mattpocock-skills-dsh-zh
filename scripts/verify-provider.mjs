@@ -22,8 +22,9 @@ console.log(`discovered ${candidates.length} candidate(s):`)
 const expected = new Set([
   'ask-matt', 'code-review', 'codebase-design', 'diagnosing-bugs', 'domain-modeling',
   'grill-me', 'grill-with-docs', 'grilling', 'handoff', 'implement',
-  'improve-codebase-architecture', 'prototype', 'research', 'resolving-merge-conflicts',
-  'setup-matt-pocock-skills', 'tdd', 'teach', 'to-questionnaire', 'to-spec', 'to-tickets',
+  'improve-codebase-architecture', 'loop-me', 'prototype', 'research', 'resolving-merge-conflicts',
+  'setup-matt-pocock-skills', 'setup-pre-commit', 'setup-ts-deep-modules', 'tdd', 'teach',
+  'to-questionnaire', 'to-spec', 'to-tickets',
   'triage', 'wait-what', 'wayfinder', 'wizard', 'writing-for-agents'
 ])
 const found = new Set()
@@ -65,4 +66,4 @@ if (failures) {
   console.error(`FAIL: ${failures} problem(s)`)
   process.exit(1)
 }
-console.log('OK: all 25 zh skills discovered, Chinese descriptions, folded YAML parsed, get() passes')
+console.log('OK: all 28 zh skills discovered, Chinese descriptions, folded YAML parsed, get() passes')
