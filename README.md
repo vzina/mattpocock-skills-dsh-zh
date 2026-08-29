@@ -18,7 +18,7 @@
 > 适合偏好中文提示词的国内用户;关键术语(design tree、frontier、seam、
 > tracer-bullet、blocking edges 等)保留英文以保证模型表现,首次出现处附中文注释。
 > 英文原版见 [mattpocock-skills-dsh](https://github.com/vzina/mattpocock-skills-dsh);
-> 两个包可共存(技能名一致,后装者按注册优先级覆盖,建议二选一)。
+> 两个包可共存(技能名一致,二者 rank 相同、按 provider 注册顺序先注册者胜——先加入 profile 的包会覆盖后加入者,建议二选一)。
 
 ## 安装
 
