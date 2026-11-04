@@ -7,7 +7,7 @@ description: 针对棘手的 bug 和性能 regression 的诊断回路。当用�
 
 针对棘手 bug 的纪律。只有在明确有理有据时才跳过某些 phase。
 
-探索 codebase 时,阅读 `CONTEXT.md`(如果存在)以获得相关模块清晰的 mental model(心智模型),并检查你正在接触区域的 ADR。
+探索 codebase 时,阅读 `GLOSSARY.md`(如果存在)以获得相关模块清晰的 mental model(心智模型),并检查你正在接触区域的 ADR。
 
 ## Redact(脱敏)
 
@@ -122,7 +122,7 @@ description: 针对棘手的 bug 和性能 regression 的诊断回路。当用�
 如果存在正确的 seam:
 
 1. 把最小化的 repro 变成那个 seam 上的失败测试。
-2. 看着它失败。
+2. 看着它失败。如果你是通过篡改代码或 fixture 强行造出的红,先与干净副本 diff、证明篡改确实生效,再相信这个结果。
 3. 应用修复。
 4. 看着它通过。
 5. 针对原始的(未最小化的)场景重新运行 Phase 1 反馈回路。

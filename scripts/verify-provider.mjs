@@ -20,12 +20,13 @@ if (!captured) {
 const candidates = await captured.list({ signal: undefined })
 console.log(`discovered ${candidates.length} candidate(s):`)
 const expected = new Set([
-  'ask-matt', 'code-review', 'codebase-design', 'diagnosing-bugs', 'domain-modeling',
-  'grill-me', 'grill-with-docs', 'grilling', 'handoff', 'implement',
-  'improve-codebase-architecture', 'loop-me', 'prototype', 'research', 'resolving-merge-conflicts',
-  'setup-matt-pocock-skills', 'setup-pre-commit', 'setup-ts-deep-modules', 'tdd', 'teach',
-  'to-questionnaire', 'to-spec', 'to-tickets',
-  'triage', 'wait-what', 'wayfinder', 'wizard', 'writing-for-agents'
+  'ask-matt', 'chief-of-staff', 'claude-handoff', 'code-review', 'codebase-design',
+  'diagnosing-bugs', 'domain-modeling', 'git-guardrails-claude-code', 'grill-me', 'grill-with-docs',
+  'grilling', 'handoff', 'implement', 'implement-spec', 'improve-codebase-architecture',
+  'loop-me', 'migrate-to-shoehorn', 'pr', 'prototype', 'research', 'retro',
+  'scaffold-exercises', 'setup-matt-pocock-skills', 'setup-pre-commit', 'setup-ts-deep-modules',
+  'tdd', 'teach', 'to-questionnaire', 'to-spec', 'to-tickets', 'triage',
+  'wait-what', 'wayfinder', 'wizard', 'writing-beats', 'writing-for-agents', 'writing-fragments', 'writing-shape'
 ])
 const found = new Set()
 let failures = 0
@@ -66,4 +67,4 @@ if (failures) {
   console.error(`FAIL: ${failures} problem(s)`)
   process.exit(1)
 }
-console.log('OK: all 28 zh skills discovered, Chinese descriptions, folded YAML parsed, get() passes')
+console.log('OK: all 38 zh skills discovered, Chinese descriptions, folded YAML parsed, get() passes')

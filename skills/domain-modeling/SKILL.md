@@ -1,11 +1,11 @@
 ---
 name: domain-modeling
-description: 构建并打磨项目的 domain model(领域模型)。当讨论 codebase 术语、编写或编辑 CONTEXT.md,或记录或编辑 ADR 时使用。
+description: 构建并打磨项目的 domain model(领域模型)。当讨论 codebase 术语、编写或编辑 GLOSSARY.md,或记录或编辑 ADR 时使用。
 ---
 
 # Domain Modeling
 
-在设计过程中主动构建并打磨项目的 domain model。这是一种*主动*的纪律 — 质疑术语、虚构 edge-case(边界情况)场景,并在术语和决策成形的瞬间把它们写下来。(仅仅*阅读* `CONTEXT.md` 获取词汇不是本 skill 的职责 — 那是任何 skill 都能做到的一行习惯。本 skill 适用于你在*改变*模型,而不只是消费它的时候。)
+在设计过程中主动构建并打磨项目的 domain model。这是一种*主动*的纪律 — 质疑术语、虚构 edge-case(边界情况)场景,并在术语和决策成形的瞬间把它们写下来。(仅仅*阅读* `GLOSSARY.md` 获取词汇不是本 skill 的职责 — 那是任何 skill 都能做到的一行习惯。本 skill 适用于你在*改变*模型,而不只是消费它的时候。)
 
 ## 文件结构
 
@@ -13,7 +13,7 @@ description: 构建并打磨项目的 domain model(领域模型)。当讨论 cod
 
 ```
 /
-├── CONTEXT.md
+├── GLOSSARY.md
 ├── docs/
 │   └── adr/
 │       ├── 0001-event-sourced-orders.md
@@ -21,29 +21,29 @@ description: 构建并打磨项目的 domain model(领域模型)。当讨论 cod
 └── src/
 ```
 
-如果根目录存在 `CONTEXT-MAP.md`,说明仓库有多个 contexts。该地图指向每个 context 所在的位置:
+如果根目录存在 `GLOSSARY-MAP.md`,说明仓库有多个 contexts。该地图指向每个 context 所在的位置:
 
 ```
 /
-├── CONTEXT-MAP.md
+├── GLOSSARY-MAP.md
 ├── docs/
 │   └── adr/                          ← system-wide decisions
 ├── src/
 │   ├── ordering/
-│   │   ├── CONTEXT.md
+│   │   ├── GLOSSARY.md
 │   │   └── docs/adr/                 ← context-specific decisions
 │   └── billing/
-│       ├── CONTEXT.md
+│       ├── GLOSSARY.md
 │       └── docs/adr/
 ```
 
-惰性创建文件 — 只有当你确实有东西要写时才创建。如果不存在 `CONTEXT.md`,在第一个术语被确定时创建它。如果不存在 `docs/adr/`,在需要第一个 ADR 时创建它。
+惰性创建文件 — 只有当你确实有东西要写时才创建。如果不存在 `GLOSSARY.md`,在第一个术语被确定时创建它。如果不存在 `docs/adr/`,在需要第一个 ADR 时创建它。
 
 ## 会话期间
 
 ### 对照 glossary 提出质疑
 
-当用户使用的术语与 `CONTEXT.md` 中现有的语言冲突时,立即指出来。"你的 glossary 把 'cancellation' 定义为 X,但你似乎指的是 Y — 到底是哪个?"
+当用户使用的术语与 `GLOSSARY.md` 中现有的语言冲突时,立即指出来。"你的 glossary 把 'cancellation' 定义为 X,但你似乎指的是 Y — 到底是哪个?"
 
 ### 打磨模糊的语言
 
@@ -57,11 +57,11 @@ description: 构建并打磨项目的 domain model(领域模型)。当讨论 cod
 
 当用户陈述某样东西如何运作时,检查代码是否一致。如果发现矛盾,把它摆到台面上:"你的代码取消整个 Orders,但你刚才说部分取消是可能的 — 哪个是对的?"
 
-### 即时更新 CONTEXT.md
+### 即时更新 GLOSSARY.md
 
-当一个术语被确定时,就地更新 `CONTEXT.md`。不要批量积攒 — 随时发生随时记录。使用 [CONTEXT-FORMAT.md](./CONTEXT-FORMAT.md) 中的格式。
+当一个术语被确定时,就地更新 `GLOSSARY.md`。不要批量积攒 — 随时发生随时记录。使用 [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md) 中的格式。
 
-`CONTEXT.md` 应该完全不含 implementation 细节。不要把 `CONTEXT.md` 当作 spec、草稿本或 implementation 决策的仓库。它是 glossary,仅此而已。
+`GLOSSARY.md` 应该完全不含 implementation 细节。不要把 `GLOSSARY.md` 当作 spec、草稿本或 implementation 决策的仓库。它是 glossary,仅此而已。
 
 ### 谨慎地提议 ADR
 

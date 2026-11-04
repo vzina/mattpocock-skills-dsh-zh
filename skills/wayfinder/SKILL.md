@@ -62,7 +62,7 @@ Wayfinder 默认是 **规划(planning)**:每张 ticket 解决一个决策,当路
 <the decision or investigation this ticket resolves>
 ```
 
-每张 ticket 携带一个 `wayfinder:<type>` 标签——`research`、`prototype`、`grilling`、`task` 之一(参见 [Ticket Types](#ticket-types))。
+每张 ticket 携带一个 `wayfinder:<type>` 标签——`research`、`prototype`、`grilling`、`task` 之一(参见 [Ticket Types](#ticket-types))。`wayfinder:` 标签是地图及其 tickets 唯一携带的标签,绝不携带 `ready-for-agent` 这类 triage 标签:它们是决策,不是实现工作。
 
 一个会话通过把 ticket 分配(assign)给驱动地图的 dev 来**认领(claim)**它,**先**于任何工作,这样并发会话就会跳过它。那个 assignee _就是_认领:一张打开且未分配的 ticket 就是未被认领的。
 
@@ -111,8 +111,8 @@ Blocking 使用 tracker 的**原生**依赖关系——这很关键,因为它在
 1. **命名目的地。** 调用 skill tool 两次,分别使用 "grilling" 和 "domain-modeling",钉死这张地图要找到的是什么——spec、决策或改动。目的地固定范围,所以先把它定下来。
 2. **绘制前沿。** 再次 grill,这次**广度优先(breadth-first)**:在整个空间上扇出,而不是在任一线索上深挖,浮出打开的决策和现在就能迈出的第一步。**如果没有浮出迷雾**——通往目的地的路已经清晰,整个旅程小到一个会话就能装下——你不需要地图。停下来问用户希望如何进行。
 3. **创建地图**(标签 `wayfinder:map`):Destination 和 Notes 填好,Decisions-so-far 为空,迷雾草草写入 **Not yet specified**。
-4. **把现在能具体化的 tickets 创建为地图的子 issues**——然后在**第二遍**中接线 blocking edges(issues 需要有 id 之后才能互相引用)。接线把它们分为 frontier 和被阻塞的;一切你还不能具体化的都留在迷雾中——**Not yet specified** 一节。
-5. **放出 research subagents。** 对刚创建的每张 `research` ticket,启动一个调用 skill tool 使用 "research" 的 subagent 并行解决它,在一次性 `research/<name>` 分支上捕获发现,并从 ticket 挂一个上下文指针。
+4. **把现在能具体化的 tickets 创建为地图的子 issues**——然后在**第二遍**中接线 blocking edges(issues 需要有 id 之后才能互相引用)。交叉引用也写在这一遍、用真实 id:占位的 `#<n>` 会自动链接到无关的 issue。接线把它们分为 frontier 和被阻塞的;一切你还不能具体化的都留在迷雾中——**Not yet specified** 一节。
+5. **放出 research subagents。** 对刚创建的每张 `research` ticket,启动一个调用 skill tool 使用 "research" 的 subagent 并行解决它,在一次性 `research/<name>` 分支上捕获发现,并从 ticket 挂一个上下文指针。推送该分支,但不开 PR:它永远不会被合并。
 6. 停止——绘图是一个会话的工作;它不手工解决任何东西。
 
 ### Work through the map
@@ -121,7 +121,7 @@ Blocking 使用 tracker 的**原生**依赖关系——这很关键,因为它在
 
 1. 加载**地图**——低分辨率视图,而不是每张 ticket 的正文。
 2. 选择 ticket。如果用户点名了一张,就用它。否则按顺序取第一张 frontier ticket。**认领它**:在任何工作之前把它分配给自己。
-3. 解决它——**按需 zoom(放大)**:按需获取任何相关或已关闭 ticket 的完整正文;为 `## Notes` 一节点名的技能调用 skill tool。拿不准时,调用 skill tool 两次,分别使用 "grilling" 和 "domain-modeling"。
+3. 按其 `wayfinder:<type>` 标签命名的类型解决它(参见 [Ticket Types](#ticket-types))。读标签,不只是正文:正文从不声明类型。**按需 zoom(放大)**:按需获取任何相关或已关闭 ticket 的完整正文;为 `## Notes` 一节点名的技能调用 skill tool。拿不准时,调用 skill tool 两次,分别使用 "grilling" 和 "domain-modeling"。
 4. 记录解决:把答案作为**解决评论(resolution comment)**发布,**关闭**该 issue,并向地图的 Decisions-so-far **追加一个上下文指针**。
 5. 添加新浮出的 tickets(先创建后接线);把答案使其可具体化的迷雾毕业,并从 **Not yet specified** 清除每一块已毕业的迷雾,使它只作为新 ticket 存在。如果答案揭示某张 ticket——这张或另一张——落在目的地之外,**把它划为 out of scope**,而不是在路线上解决它。如果决策使地图其它部分失效,更新或删除那些 tickets。
 

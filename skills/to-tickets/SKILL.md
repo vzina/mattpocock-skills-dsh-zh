@@ -60,7 +60,7 @@ issue tracker 和 triage 标签词汇表应当已经提供给你。如果没有,
 发布已批准的 tickets。**方式**取决于 `setup-matt-pocock-skills` 配置的 tracker——无论哪种方式,tickets 都是一样的,只有 blocking edges 的形态不同:
 
 - **本地文件** → 在 `.scratch/<feature-slug>/issues/<NN>-<slug>.md` 下为每个 ticket 写一个文件,从 `01` 开始按依赖顺序编号(blockers 在前)。每个文件的 "Blocked by" 列出它所依赖的编号/标题。使用下面的按 ticket 文件模板——每个文件一个 ticket,绝不合并成单个文件。
-- **真实 issue tracker(GitHub、Linear、…)** → 按依赖顺序(blockers 在前)为每个 ticket 发布一个 issue,这样每个 ticket 的 blocking edges 可以引用真实标识符。平台若有原生的 blocking / sub-issue 关系就使用它;否则把每个 ticket 的 "Blocked by" 设为阻塞它的 issues。除非另有指示,应用 `ready-for-agent` triage 标签——这些 tickets 天生就是 agent 可认领的。
+- **真实 issue tracker(GitHub、Linear、…)** → 按依赖顺序(blockers 在前)为每个 ticket 发布一个 issue,这样每个 ticket 的 blocking edges 可以引用真实标识符。平台若有原生的 blocking 关系就使用它;否则把每个 ticket 的 "Blocked by" 设为阻塞它的 issues。如果来源是一个已有的 issue,把每张 ticket 变成它的 sub-issue(tracker 文档中的操作)。除非另有指示,应用 `ready-for-agent` triage 标签——这些 tickets 天生就是 agent 可认领的。
 
 推进 **frontier(前沿)**:处理所有 blockers 都已完成、可被认领的 ticket。对纯线性链条而言就是从顶到底。
 
@@ -98,7 +98,7 @@ The end-to-end behaviour this ticket makes work, from the user's perspective —
 
 ## Blocked by
 
-- A reference to each blocking ticket, or "None — can start immediately".
+- A reference to each blocking ticket, or "None — can start immediately". Omit this section when blockers were set as native edges.
 
 </issue-template>
 

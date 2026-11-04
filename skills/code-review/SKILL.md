@@ -10,7 +10,7 @@ description: 沿两个轴审查自某个固定点(fixed point,commit、分支、
 
 两个轴都以**并行 sub-agents** 运行,这样它们不会污染彼此的上下文,然后本 skill 汇总它们的发现。
 
-issue tracker 应该已经提供给你。如果缺少 `docs/agents/issue-tracker.md`,告诉用户运行 `setup-matt-pocock-skills`。
+issue tracker 应该已经提供给你。如果没有,告诉用户运行 `setup-matt-pocock-skills`。
 
 ## 流程
 
@@ -26,14 +26,14 @@ issue tracker 应该已经提供给你。如果缺少 `docs/agents/issue-tracker
 
 按以下顺序寻找原始 spec:
 
-1. commit message 中的 issue 引用(`#123`、`Closes #45`、GitLab `!67` 等) — 通过 `docs/agents/issue-tracker.md` 中的工作流获取。
+1. commit message 中的 issue 引用(`#123`、`Closes #45`、GitLab `!67` 等) — 通过 tracker 文档中的工作流获取。
 2. 用户作为参数传入的路径。
 3. `docs/`、`specs/` 或 `.scratch/` 下与分支名或 feature 匹配的 spec 文件。
 4. 如果什么都没找到,问用户 spec 在哪里。如果他们说没有,**Spec** sub-agent 将跳过并报告 "no spec available"。
 
 ### 3. 确定 standards 来源
 
-仓库中任何记录了代码应该如何编写的文件,例如 `CODING_STANDARDS.md` 或 `CONTRIBUTING.md`。
+搜索仓库,找出每一个记录了代码应该如何编写的文件。只要 `CODING_STANDARDS.md` 或 `CONTRIBUTING.md` 存在,它就必须出现在清单里。
 
 在仓库自身文档之上,Standards 轴始终携带下面的 **smell baseline(坏味道基线)** — 一组固定的 Fowler code smells(_Refactoring_ 第 3 章),即使仓库没有任何文档也适用。有两条规则约束它:
 
@@ -56,6 +56,8 @@ issue tracker 应该已经提供给你。如果缺少 `docs/agents/issue-tracker
 - **Refused Bequest(被拒的遗产)** — 一个忽略或重写大部分继承内容的子类或实现者。→ 放弃继承,改用组合。
 
 ### 4. 并行启动两个 sub-agents
+
+两个 sub-agent 调用要一起发出,在前台运行,然后汇总它们返回的报告。
 
 **Standards sub-agent 提示词** — 包含:
 

@@ -5,7 +5,7 @@ argument-hint: "What will the next session be used for?"
 disable-model-invocation: true
 ---
 
-写一份 handoff 文档，总结当前对话，让一个全新的 agent 能够继续这项工作。保存到用户操作系统的临时目录——而不是当前工作区。
+写一份 handoff 文档，总结当前对话，让一个全新的 agent 能够继续这项工作。保存到用户操作系统的临时目录（`$TMPDIR`，没有则 `/tmp`；Windows 用 `%TEMP%`）——而不是当前工作区。
 
 在文档中包含一个 "suggested skills" 小节，列出下一个 agent 应调用 skill tool 获取的 skills。
 

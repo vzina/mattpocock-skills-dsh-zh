@@ -11,7 +11,7 @@ disable-model-invocation: true
 该命令以项目的领域模型为_依据_，并建立在一套共享的设计词汇之上：
 
 - 调用 skill tool 的 "codebase-design" 获取架构词汇（**module**、**interface**、**depth**、**seam**、**adapter**、**leverage**、**locality**）及其原则（deletion test（删除测试）、"the interface is the test surface"（接口即测试表面）、"one adapter = hypothetical seam, two = real"（一个 adapter = 假想的 seam，两个 = 真实的））。每条建议中都精确使用这些术语——不要滑向 "component"、"service"、"API" 或 "boundary"。
-- `CONTEXT.md` 中的领域语言为好的 seams 命名；`docs/adr/` 中的 ADRs 记录了该命令不应重新争论（re-litigate）的决策。
+- `GLOSSARY.md` 中的领域语言为好的 seams 命名；`docs/adr/` 中的 ADRs 记录了该命令不应重新争论（re-litigate）的决策。
 
 ## 流程
 
@@ -22,7 +22,7 @@ disable-model-invocation: true
 - 如果用户指明了方向——某个模块、子系统或痛点——直接采纳，跳过下面的推断。
 - 否则，往回翻阅一段较长的提交历史（`git log --oneline`），找出代码库的 hot spots（热点）——反复出现的文件和区域——让这些路径先吸引你的注意力。如果变更分散、没有明确热点，就扩大搜索范围。
 
-先阅读项目的领域词汇表（`CONTEXT.md`）以及你要触及区域中的任何 ADRs。
+先阅读项目的领域词汇表（`GLOSSARY.md`）以及你要触及区域中的任何 ADRs。
 
 然后派生一个 sub-agent 去遍历代码库。不要遵循僵化的启发式规则——有机地探索，并记录你在哪里感受到摩擦：
 
@@ -51,7 +51,7 @@ disable-model-invocation: true
 
 报告以 **Top recommendation（首要推荐）** 部分结尾：你会先处理哪个候选，为什么。
 
-**领域用 `CONTEXT.md` 的词汇，架构用 `codebase-design` 的词汇。** 如果 `CONTEXT.md` 定义了 "Order"，就说 "the Order intake module"（Order 录入模块）——不要说 "the FooBarHandler"，也不要说 "the Order service"。
+**领域用 `GLOSSARY.md` 的词汇，架构用 `codebase-design` 的词汇。** 如果 `GLOSSARY.md` 定义了 "Order"，就说 "the Order intake module"（Order 录入模块）——不要说 "the FooBarHandler"，也不要说 "the Order service"。
 
 **ADR 冲突**：如果某个候选与现有 ADR 矛盾，只有当摩擦真实到值得重新审视该 ADR 时才把它提出来。在卡片中明确标注（例如一个警告 callout：_「contradicts ADR-0007 — but worth reopening because…」_）。不要列出 ADR 禁止的每一个理论上的 refactor。
 
@@ -65,7 +65,7 @@ disable-model-invocation: true
 
 随着决策逐渐成型，副作用会即时发生——调用 skill tool 的 "domain-modeling" 让领域模型随时保持最新：
 
-- **要用 `CONTEXT.md` 中没有的概念命名加深后的模块？** 把该术语加入 `CONTEXT.md`。文件不存在就惰性创建。
-- **对话中厘清了一个模糊术语？** 就地更新 `CONTEXT.md`。
+- **要用 `GLOSSARY.md` 中没有的概念命名加深后的模块？** 把该术语加入 `GLOSSARY.md`。文件不存在就惰性创建。
+- **对话中厘清了一个模糊术语？** 就地更新 `GLOSSARY.md`。
 - **用户以有分量的理由拒绝了候选？** 提议记录一个 ADR，措辞如：_「要不要我把这条记成 ADR，这样以后的架构审查就不会再推荐它了？」_ 只有当该理由确实是未来的探索者避免重复推荐所需时才提议——跳过一时性的理由（「现在不值得」）和不言自明的理由。
 - **想为加深后的模块探索替代 interface？** 调用 skill tool 的 "codebase-design"，使用它的 design-it-twice（设计两遍）并行 sub-agent 模式。

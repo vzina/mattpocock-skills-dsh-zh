@@ -73,7 +73,7 @@ triage 期间发布到 issue tracker 的每条评论或 issue **必须**以这�
 
 3. **验证主张。** 在任何 grilling 之前,先核实主张是否成立。对于 bug,按报告者的步骤复现它。对于 PR,确认 diff 确实做了它所声称的事——checkout 它,运行相关测试或命令。报告发生了什么:已确认(附代码路径)、失败,或细节不足(一个强烈的 `needs-info` 信号)。确认过的验证能形成强得多的 agent brief。
 
-4. **Grill(如需要)。** 如果请求需要充实,调用 skill tool 两次,分别使用 "grilling" 和 "domain-modeling"——一轮一轮地把它追问成可用的形状,随着决策落地同步打磨领域术语并更新 `CONTEXT.md`/ADR。
+4. **Grill(如需要)。** 如果请求需要充实,调用 skill tool 两次,分别使用 "grilling" 和 "domain-modeling"——一轮一轮地把它追问成可用的形状,随着决策落地同步打磨领域术语并更新 `GLOSSARY.md`/ADR。
 
 5. **应用结果:**
    - `ready-for-agent` — 发布 agent brief 评论([AGENT-BRIEF.md](AGENT-BRIEF.md))。
