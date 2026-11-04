@@ -4,3 +4,5 @@ docs
 *.tgz
 .DS_Store
 Thumbs.db
+
+.scratch/
