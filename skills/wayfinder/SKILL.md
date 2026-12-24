@@ -112,7 +112,7 @@ Blocking 使用 tracker 的**原生**依赖关系——这很关键,因为它在
 2. **绘制前沿。** 再次 grill,这次**广度优先(breadth-first)**:在整个空间上扇出,而不是在任一线索上深挖,浮出打开的决策和现在就能迈出的第一步。**如果没有浮出迷雾**——通往目的地的路已经清晰,整个旅程小到一个会话就能装下——你不需要地图。停下来问用户希望如何进行。
 3. **创建地图**(标签 `wayfinder:map`):Destination 和 Notes 填好,Decisions-so-far 为空,迷雾草草写入 **Not yet specified**。
 4. **把现在能具体化的 tickets 创建为地图的子 issues**——然后在**第二遍**中接线 blocking edges(issues 需要有 id 之后才能互相引用)。交叉引用也写在这一遍、用真实 id:占位的 `#<n>` 会自动链接到无关的 issue。接线把它们分为 frontier 和被阻塞的;一切你还不能具体化的都留在迷雾中——**Not yet specified** 一节。
-5. **放出 research subagents。** 对刚创建的每张 `research` ticket,启动一个调用 skill tool 使用 "research" 的 subagent 并行解决它,在一次性 `research/<name>` 分支上捕获发现,并从 ticket 挂一个上下文指针。推送该分支,但不开 PR:它永远不会被合并。
+5. **放出 research subagents。** 对刚创建的每张 `research` ticket,启动一个使用全新 context window、调用 skill tool 使用 "research" 的 subagent 并行解决它,在一次性 `research/<name>` 分支上捕获发现,并从 ticket 挂一个上下文指针。推送该分支,但不开 PR:它永远不会被合并。
 6. 停止——绘图是一个会话的工作;它不手工解决任何东西。
 
 ### Work through the map
