@@ -52,7 +52,9 @@ writing-shape)。本仓库采用扁平布局 `skills/<name>/`,不分类别目录
 - **正文全译**:38 个 SKILL.md 的正文翻译为自然中文;frontmatter 的 `name`
   保持原样,`description` 译为中文(便于中文触发)。
 - **术语策略**:technical leading words 保留英文 + 首次中文注释,避免翻译
-  损伤模型对概念的调用。
+  损伤模型对概念的调用。例外(采纳 [vinvcn/mattpocock-skills-zh-CN#53](https://github.com/vinvcn/mattpocock-skills-zh-CN/issues/53)
+  的决定):`context window` 译作「上下文窗口」,首次出现附英文;英文引用块
+  (代码块、英文表格)保持原样。
 - **DSH 适配**:与英文版相同——`Skill tool` → `skill tool`;技能名斜杠前缀
   去除;`/clear`、`/compact` 保留。
 - **上游同步**:对齐上游 `59db609`——`CONTEXT.md` 更名为 `GLOSSARY.md`

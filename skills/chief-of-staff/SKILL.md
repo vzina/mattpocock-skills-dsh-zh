@@ -17,9 +17,9 @@ disable-model-invocation: true
 
 ## Sub-agent(子代理)
 
-所有工作都应当在 sub-agent 中完成。保护你的 context window(上下文窗口)。
+所有工作都应当在 sub-agent 中完成。保护你的上下文窗口(context window)。
 
-使用 background agent(后台代理),这样你能与用户保持活跃的对话。每个 subagent 都以全新的 context window 启动。
+使用 background agent(后台代理),这样你能与用户保持活跃的对话。每个 subagent 都以全新的上下文窗口启动。
 
 与 sub-agent 之间的通信应当稀疏。主要通过 **context pointer(上下文指针)** 通信:research note(研究笔记)、先前的 commit、wiki 页面等。不要重复 pointer 已经能取到的信息。
 

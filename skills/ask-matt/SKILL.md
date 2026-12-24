@@ -25,7 +25,7 @@ disable-model-invocation: true
    - **是** → **`to-spec`**(把线程变成 spec),然后 **`to-tickets`** 把它拆成 tracer-bullet tickets,每个 ticket 声明自己的 **blocking edges(阻塞边界)**。接下来用两种方式之一推进 tickets:
      - 每个 ticket 启动一次 **`implement`**,并在每两个之间 **`/clear`** 上下文。在本地 tracker 上,每个 ticket 是 `.scratch/<feature>/issues/` 下的一个文件,手工按 blockers-first(先处理阻塞项)推进;在真正的 tracker 上,这些边变成原生的 blocking links,因此任何 blockers 已完成的 ticket 都可以被领取。每个 ticket 都是自包含的,所以最后一个 ticket 的上下文可以直接丢弃。
      - 或用 **`implement-spec`** 一次运行实现整个 spec。它把 tickets 当作 **task graph(任务图)** 来读取,让 implementer sub-agents 在就绪的 **frontier(前沿)** 上并行推进,并把所有成果落在同一条 **integration branch(集成分支)** 上。当你宁愿编排整个构建、而不是亲自驱动每个 ticket 时,选它。
-   - **否** → 就在当前 context window 里运行 **`implement`**。
+   - **否** → 就在当前上下文窗口(context window)里运行 **`implement`**。
 
    无论哪种方式,代码都由 **`tdd`** 构建 — 一次一个 red-green(红绿)切片 — 并用 **`code-review`**(对 diff 的双轴审查:Standards + Spec)收尾。`implement` 对每个 ticket 运行这两者;`implement-spec` 的每个 implementer 各自驱动 `tdd`,最后在整条集成分支上运行一次 `code-review`。当你只是想在没有完整 spec 的情况下以 test-first(测试先行)方式构建一个具体行为时,单独使用 **`tdd`**;每当你想针对某个固定点审查分支或 PR 时,单独使用 **`code-review`**。
 
@@ -35,7 +35,7 @@ disable-model-invocation: true
 
 ### Context 卫生
 
-把第 1–3 步保持在**一个不间断的 context window** 中 — 在 `to-tickets` 之前不要 compact 或 clear — 这样 grilling、spec 和 tickets 都建立在同一个思考之上。之后每个 `implement` 都从 ticket 出发、以全新状态开始。在被回看的那个 session 里运行 `retro`,然后再 clear;如果已经 clear 了,就把那个 session 的日志指给它。
+把第 1–3 步保持在**一个不间断的上下文窗口**中 — 在 `to-tickets` 之前不要 compact 或 clear — 这样 grilling、spec 和 tickets 都建立在同一个思考之上。之后每个 `implement` 都从 ticket 出发、以全新状态开始。在被回看的那个 session 里运行 `retro`,然后再 clear;如果已经 clear 了,就把那个 session 的日志指给它。
 
 这其中的限制是 **[smart zone](https://www.aihero.dev/ai-coding-dictionary/smart-zone)**:模型仍能敏锐推理的窗口(在最先进的模型上约为 150k tokens)。如果 session 在 `to-tickets` 之前逼近这个窗口,不要在退化的状态下硬撑 — 在最近的 phase boundary 处 `/compact`,然后继续(见 Phase boundaries)。
 

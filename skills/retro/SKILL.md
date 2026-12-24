@@ -38,7 +38,7 @@ review agent 的 context pressure 最小——它收到的是一个 diff,不需�
 
 你可以访问 repo 里的若干文件:
 
-- `CLAUDE.md`/`AGENTS.md`:这些文件会被推进任何在此 repo 工作的 agent 的 context window(上下文窗口)。应当极其克制地使用,通常只放指向其他文件的 **navigation pointers(导航指针)**。
+- `CLAUDE.md`/`AGENTS.md`:这些文件会被推进任何在此 repo 工作的 agent 的上下文窗口(context window)。应当极其克制地使用,通常只放指向其他文件的 **navigation pointers(导航指针)**。
 - `CODING_STANDARDS.md`:这个文件在 review 时读取,不在 implementation 时读取。如果 standards 文件超过 1,000 行,就加入指向 docs 文件夹的 **navigation pointers**。
 - Docs:把 docs 当作被其他文件指向的 reference files(参考文件)。写新 docs 之前先找已有 docs。
-- Skills:用 skills 承载 docs(因为它们的 description 会进入 agent 的 context window),或用作 user-invoked commands(用户调用的命令)。遵循 `writing-for-agents` skill 中的建议。
+- Skills:用 skills 承载 docs(因为它们的 description 会进入 agent 的上下文窗口),或用作 user-invoked commands(用户调用的命令)。遵循 `writing-for-agents` skill 中的建议。

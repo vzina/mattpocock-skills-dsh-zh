@@ -8,7 +8,7 @@ description: 沿两个轴审查自某个固定点(fixed point,commit、分支、
 - **Standards(标准)** — 代码是否符合本仓库文档化的 coding standards?
 - **Spec(规格)** — 代码是否忠实地实现了原始的 issue / spec?
 
-两个轴都以**并行 sub-agents** 运行,这样它们不会污染彼此的上下文,然后本 skill 汇总它们的发现。每个 sub-agent 都以全新的 context window 启动。
+两个轴都以**并行 sub-agents** 运行,这样它们不会污染彼此的上下文,然后本 skill 汇总它们的发现。每个 sub-agent 都以全新的上下文窗口(context window)启动。
 
 issue tracker 应该已经提供给你。如果没有,告诉用户运行 `setup-matt-pocock-skills`。
 

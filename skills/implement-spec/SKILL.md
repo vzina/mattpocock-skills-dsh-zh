@@ -12,7 +12,7 @@ issue tracker 应当已经提供给你。如果没有,告诉用户运行 `setup-
 
 tickets 不是一份步骤清单,而是一张 **task graph(任务图)**,ticket 之间有 blocking relationships(阻塞关系)。这意味着始终存在一个 **frontier(前沿)**:一批已就绪,可以认领的 tickets。
 
-每个 subagent 都以全新的 context window 启动。
+每个 subagent 都以全新的上下文窗口(context window)启动。
 
 与 subagents(子代理)之间的通信应当精简。主要通过 **context pointers(上下文指针)** 通信:指向 spec,tickets,research notes(研究笔记)以及先前的 commits(提交)。不要重复指针已经能取到的信息。
 
