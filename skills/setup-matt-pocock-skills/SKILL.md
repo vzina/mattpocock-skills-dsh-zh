@@ -25,6 +25,7 @@ disable-model-invocation: true
 - 仓库根目录下的 `AGENTS.md` 和 `CLAUDE.md` — 两者存在吗？其中是否已有 `## Agent skills` 小节？
 - 仓库根目录下的 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`，以及旧版（legacy）的 `CONTEXT.md` / `CONTEXT-MAP.md`。如果存在旧版文件，提议用 `git mv` 把它改成对应的 `GLOSSARY` 名称，并在 `docs/agents/domain.md` 中重写这些名称
 - `docs/adr/` 以及任何 `src/*/docs/adr/` 目录
+- 仓库根目录的 `Cargo.toml` — 这是 Rust 项目吗？（决定 D 部分是否额外写入 Rust 附加纪律）
 - `docs/agents/` — 这个 skill 之前的输出是否已经存在？
 - `.scratch/` — 表示本地 markdown issue tracker 约定已在使用的迹象
 - `triage` skill 是否已安装？（与当前 skill 并排的 `triage` skill 文件夹，或你的可用 skills 中的 `triage`。）这决定了 B 部分是否执行。
@@ -63,14 +64,16 @@ GitHub 或 GitLab tracker 需要一个可达（reachable）的仓库。当用户
 
 只有当探索发现 monorepo 信号时，才提供 **multi-context（多上下文）**——根目录的 `GLOSSARY-MAP.md` 指向各个上下文的 `GLOSSARY.md` 文件。然后确认他们想要哪种布局。
 
-**D 部分 — Coding discipline。** 无需询问，自动执行——把种子模板 [coding-discipline.md](./coding-discipline.md) 原样写入 `docs/agents/coding-discipline.md`。若该文件已存在，保留现有内容、不覆盖（用户可能已按本仓库调整过阈值）。此部分是本仓库的本地补充，与上游同步时保留。
+**D 部分 — Coding discipline。** 无需询问，自动执行——把种子模板 [coding-discipline.md](./coding-discipline.md) 原样写入 `docs/agents/coding-discipline.md`。若该文件已存在，保留现有内容、不覆盖（用户可能已按本仓库调整过阈值）。
+
+若仓库根目录存在 `Cargo.toml`（Rust 项目），额外把种子 [coding-discipline-rust.md](./coding-discipline-rust.md) 原样写入 `docs/agents/coding-discipline-rust.md`（同样已存在则不覆盖）。**非 Rust 项目不创建该文件**；已是 Rust 项目但文件已存在时，也不覆盖。此部分是本文档的本地补充，与上游同步时保留。
 
 ### 3. 确认与编辑
 
 向用户展示以下内容的草稿：
 
 - 要添加到 `CLAUDE.md` / `AGENTS.md`（视正在编辑哪一个而定）中的 `## Agent skills` 块（选择规则见第 4 步）
-- `docs/agents/issue-tracker.md`、`docs/agents/domain.md`、`docs/agents/coding-discipline.md` 和 `docs/agents/triage-labels.md` 的内容（最后一个仅在安装了 `triage` 时）
+- `docs/agents/issue-tracker.md`、`docs/agents/domain.md`、`docs/agents/coding-discipline.md` 和 `docs/agents/triage-labels.md` 的内容（最后一个仅在安装了 `triage` 时；`docs/agents/coding-discipline-rust.md` 仅在 Rust 项目时）
 
 写入前先让他们修改。
 
@@ -108,6 +111,8 @@ GitHub 或 GitLab tracker 需要一个可达（reachable）的仓库。当用户
 Strict engineering discipline: test-performance red lines, A/B/C risk-tier gates, Git commit & push rules. See `docs/agents/coding-discipline.md`.
 ```
 
+只有当仓库是 Rust 项目（存在 `Cargo.toml`）且写入了 `docs/agents/coding-discipline-rust.md` 时，才在 `### Coding discipline` 子块末尾追加一行：`Rust-specific addendum (toolchain, unsafe, disk & cache, supply chain): see docs/agents/coding-discipline-rust.md.`。否则省略。
+
 只有当 `triage` 已安装且 B 部分执行过时，才包含 `### Triage labels` 子块并写入 `docs/agents/triage-labels.md`。否则两者都省略。
 
 当 B 部分在 GitHub 或 GitLab 上执行过时，为 tracker 创建每一个它缺少的已配置标签（`gh label create` / `glab label create`）。
@@ -120,6 +125,7 @@ Strict engineering discipline: test-performance red lines, A/B/C risk-tier gates
 - [triage-labels.md](./triage-labels.md) — 标签映射（仅在安装了 `triage` 时）
 - [domain.md](./domain.md) — 领域文档消费规则 + 布局
 - [coding-discipline.md](./coding-discipline.md) — 编码纪律（D 部分，总是写入，除非已存在）
+- [coding-discipline-rust.md](./coding-discipline-rust.md) — Rust 附加纪律（D 部分，仅 Rust 项目写入，除非已存在）
 
 对于「other（其他）」类 issue tracker，使用用户的描述从零编写 `docs/agents/issue-tracker.md`。
 

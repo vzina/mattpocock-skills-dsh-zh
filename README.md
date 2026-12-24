@@ -43,7 +43,10 @@ writing-shape)。本仓库采用扁平布局 `skills/<name>/`,不分类别目录
 
 本地补充(非上游技能):`setup-matt-pocock-skills` 增补了 D 部分——初始化仓库时
 自动把编码纪律(测试性能红线、A/B/C 风险分层门禁、flake 处理、Git 提交与推送
-纪律、提交前自检)种子写入 `docs/agents/coding-discipline.md`(已存在则不覆盖)。
+纪律、提交前自检)种子写入 `docs/agents/coding-discipline.md`(已存在则不覆盖);
+Rust 项目(探测到 `Cargo.toml`)额外写入 Rust 附加纪律种子
+`docs/agents/coding-discipline-rust.md`(工具链三件套、unsafe、磁盘与缓存、
+供应链、错误处理、测试、性能基准、feature 与编译),非 Rust 项目不创建。
 
 > 上游已移除 `resolving-merge-conflicts`(模型原生能力已覆盖),本仓库同步移除。
 
